@@ -3525,10 +3525,11 @@ function animateTo(target, dur){
   return new Promise(res => {
     const from = LOC.pos.slice(), r = route(from, target) || osrm(from, target), pts = r ? r.pts : [from, target], cum = [0];
     for (let i = 1; i < pts.length; i++) cum.push(cum[i-1] + hav(pts[i-1], pts[i]));
-    const total = cum[cum.length-1] || 1, id = ++ANIM.id, t0 = performance.now();
+    const total = cum[cum.length-1] || 1, id = ++ANIM.id, t0 = performance.now(); let seen = 1;
     const step = now => { if (id !== ANIM.id) return res(false);
       const k = Math.min(1, (now - t0)/dur), e = k < .5 ? 2*k*k : 1 - ((2 - 2*k)**2)/2, dd = e*total; let i = 1;
       while (i < cum.length-1 && cum[i] < dd) i++;
+      for (; seen < i; seen++) trailAdd(pts[seen]);
       const f = Math.max(0, Math.min(1, (dd - cum[i-1])/((cum[i] - cum[i-1]) || 1)));
       LOC.pos = [pts[i-1][0] + (pts[i][0]-pts[i-1][0])*f, pts[i-1][1] + (pts[i][1]-pts[i-1][1])*f]; moved();
       if (k < 1) requestAnimationFrame(step); else res(true); };
