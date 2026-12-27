@@ -815,6 +815,18 @@ svg.on{color:var(--terra)}
   box-shadow:inset 0 2px 2px rgba(255,255,255,.5),0 6px 14px rgba(20,20,35,.22);transform:rotate(-45deg);transform-origin:8px 30px}
 .sdrop>svg{transform:rotate(45deg)}
 .sdrop .sk{position:absolute;right:-7px;top:-7px;width:18px;height:18px;border-radius:50%;background:#fff;color:#8E8A93;display:grid;place-items:center;box-shadow:0 2px 5px rgba(20,20,35,.2);transform:rotate(45deg)}
+.clu{position:absolute;left:-23px;top:-23px;width:46px;height:46px;border-radius:50%;border:3px solid #fff;background:#23202A;color:#fff;font:700 17px/1 inherit;font-family:inherit;display:grid;place-items:center;cursor:pointer;box-shadow:0 0 0 5px rgba(35,32,42,.16),0 6px 16px rgba(20,20,35,.3)}
+.clu.l{left:-27px;top:-27px;width:54px;height:54px;font-size:19px}.clu.xl{left:-31px;top:-31px;width:62px;height:62px}
+.clul{max-height:46vh;overflow-y:auto;margin:0 -4px;padding:2px 4px}.clul .gmr{flex-direction:column;overflow:visible;margin:0;padding:2px}.clul .gmc{width:100%}.clul .gmc.inw{box-shadow:0 0 0 2px #8B5CF6}
+.srq{display:flex;gap:8px}.srq input{flex:1;min-width:0;height:46px;border:1.5px solid var(--line);border-radius:14px;padding:0 14px;font:inherit;font-size:16px;background:#fff;color:inherit}.srq .cta{width:auto;flex:none;height:46px;padding:0 18px;margin:0}
+.srd .s,.mes .s{font-size:13px;color:var(--muted);margin:6px 0}.srh{font-size:13px;font-weight:700;margin:10px 0 6px}
+.srr{display:flex;gap:10px;align-items:center;width:100%;text-align:start;padding:10px;border-radius:16px;background:var(--card);box-shadow:var(--sh1);margin-bottom:8px;color:#E0673C}.srr span{min-width:0;display:grid;color:var(--text)}.srr b{font-size:14px}.srr small{font-size:12px;color:var(--muted)}.srr svg{flex:none}
+.hitp{position:absolute;left:0;top:0;transform:translate(-50%,-100%);display:grid;justify-items:center;color:#D6452B;cursor:pointer}.hitp span{order:-1;background:#fff;color:var(--text);font-size:12px;font-weight:700;padding:4px 10px;border-radius:999px;box-shadow:0 3px 10px rgba(20,20,35,.22);white-space:nowrap;max-width:200px;overflow:hidden;text-overflow:ellipsis}
+button.in{text-align:start;cursor:pointer;font-family:inherit}.search button.in:last-child{background:var(--card);color:var(--muted)}
+.mep{padding-top:14px}.mep .h1{font-size:28px;font-weight:700;margin:0 0 14px}.mes{background:var(--card);border-radius:24px;box-shadow:var(--sh1);padding:16px;margin-bottom:14px}.mes .h2{margin:0 0 10px}.mes .gmr{flex-direction:column;overflow:visible}.mes .gmc{width:100%}.mes .setrow:last-child{border:0}.mes .cta{margin-top:10px}
+html.clean .nav{grid-template-columns:1fr 1fr!important}html.clean .nav button{flex:1!important}html.clean .legend.mfrow{left:12px}
+html:not(.desk) .dlg:has(.srd){align-items:flex-start}html:not(.desk) .srd{border-radius:0 0 28px 28px;padding-top:max(22px,env(safe-area-inset-top))}
+html.desk .mep{max-width:640px;margin:0 auto}
 .sdrop.open .sk{color:#22A06B}
 .sdrop .wnum{transform:rotate(45deg)}
 .sdrop.g-berry,.sdi.g-berry{background-image:linear-gradient(135deg,#F9A8D4,#A78BFA)}
@@ -1593,7 +1605,7 @@ if (HE) {
   const P = [
     [/^([\d.]+) km$/, m => `${m[1]} ק"מ`], [/^([\d.]+) m$/, m => `${m[1]} מ'`], [/^(\d+) min$/, m => `${m[1]} דק'`], [/^(\d+) h$/, m => cnt(m[1], 'שעה', 'שעות')],
     [/^(\d+) stops?$/, m => cnt(m[1], 'תחנה אחת', 'תחנות')], [/^\+(\d+) tokens?$/, m => `+${cnt(m[1], '1 אסימון', 'אסימונים')}`], [/^(\d+) tokens?$/, m => cnt(m[1], 'אסימון אחד', 'אסימונים')],
-    [/^(\d+) results?$/, m => cnt(m[1], 'תוצאה אחת', 'תוצאות')], [/^Show (\d+) results?$/, m => `הצגת ${m[1]} תוצאות`], [/^(\d+) reviews?$/, m => cnt(m[1], 'ביקורת אחת', 'ביקורות')], [/^(\d+) guides?$/, m => cnt(m[1], 'מדריך אחד', 'מדריכים')],
+    [/^(\d+) points here$/, m => `${m[1]} נקודות כאן`], [/^(\d+) results?$/, m => cnt(m[1], 'תוצאה אחת', 'תוצאות')], [/^Show (\d+) results?$/, m => `הצגת ${m[1]} תוצאות`], [/^(\d+) reviews?$/, m => cnt(m[1], 'ביקורת אחת', 'ביקורות')], [/^(\d+) guides?$/, m => cnt(m[1], 'מדריך אחד', 'מדריכים')],
     [/^(\+?\d+) (?:people|person)$/, m => m[1] === '1' ? 'אדם אחד' : `${m[1]} אנשים`], [/^(\d+) people have it$/, m => m[1] === '1' ? 'לאדם אחד יש אותו' : `ל-${m[1]} אנשים יש אותו`], [/^One of (\d+) people who have it$/, m => `אחד מ-${m[1]} שיש להם אותו`],
     [/^(\d+) (?:people|person) boosted$/, m => `${m[1]} קידמו`], [/^(\d+) (?:people|person) boosting(?: now)?$/, m => `${m[1]} מקדמים עכשיו`], [/^(\d+) days? left$/, m => cnt(m[1], 'נשאר יום', 'ימים נותרו')],
     [/^(\d+) of (\d+) more people for level (\d+)$/, m => `${m[1]} מתוך ${m[2]} אנשים לרמה ${m[3]}`], [/^Boost level (\d+)$/, m => `רמת קידום ${m[1]}`], [/^visitors get \+(\d+) tokens?$/, m => `המבקרים מקבלים +${m[1]}`],
@@ -1780,6 +1792,10 @@ const fresh = () => ({cur:10, exp:false, pin:'german', placeId:'german', tab:'st
 const S = fresh();
 const PKEY = 'ps-progress-v1', PF = ['tokens','week','visited','tok','saved','favP','done','prog','subs','boost'];
 const REAL = !GUIDE && document.documentElement.classList.contains('app');
+/* The public app shows only what works: the map, shared points, search, walks and your own points.
+   The sample trips, guides, badges, tokens and scores from the design are kept in the code; open the site with ?demo to see them. */
+const CLEAN = REAL && !/[?&]demo\b/.test(location.search);
+document.documentElement.classList.toggle('clean', CLEAN);
 const weekId = () => { const d = new Date(); d.setHours(0,0,0,0); d.setDate(d.getDate() - d.getDay()); return d.toDateString(); };
 if (REAL) {
   Object.assign(S, {have:new Set(), startTotal:0, tokens:0, startTok:0, week:0, startWeek:0, saved:{}, favP:[], done:[], prog:[], cur:0});
@@ -1928,7 +1944,7 @@ const QR = (()=>{ let d=''; const fz=(x,y)=>(x<8&&y<8)||(x>20&&y<8)||(x<8&&y>20)
 const VCK = ph(14,'seal-check/fill','vck'), VERC = `<span class="chip ver">${VCK}Verified guide</span>`;
 /* ---------- shared chrome ---------- */
 const status = '<div class="status"><span>9:41</span><i>DEMO</i></div>';
-const navHtml = active => `<nav class="nav" aria-label="Main">${[['disc','Discover'],['map','Map'],['you','You']]
+const navHtml = active => `<nav class="nav" aria-label="Main">${(CLEAN ? [['map','Map'],['you','You']] : [['disc','Discover'],['map','Map'],['you','You']])
   .map(([k,l])=>`<button data-act="nav" data-tab="${k}" ${active===k?'aria-current="page"':''}>${active===k?I.tabsOn[k]:I.tabs[k]}${l}</button>`).join('')}<span class="home"></span></nav>`;
 const bar = (title,back=true,extra='')=>`<div class="bar">${back?`<button class="back" data-act="back" aria-label="Back">${I.back}</button>`:''}${title}${extra}</div>`;
 const chips = a => a.map(t=>`<span class="chip">${t}</span>`).join('');
@@ -2033,6 +2049,8 @@ function sheetInner(){
   if(LEAF && mfOn() && MF.list) return `<div class="sp noexp wsp gmp2 mfp">${mfPanel()}</div>`;
   if (DESK && !S.exp && !LOC.tapped) { const it = mfResults().slice(0, 40);
     return `<div class="sp noexp wsp dlist" id="deskList"><div class="gmh"><b>Around you</b><small class="s">${it.length} results</small></div>${mfRows(it)}</div>`; }
+  if (CLEAN) { const it = mfResults().slice(0, 25);
+    return `<div class="sp noexp wsp gmp2 mfp"><div class="gmh frh"><b>Around you</b><small class="s">${it.length} results</small></div>${mfRows(it)}</div>`; }
   const near = !DESK && nearStory(); if (near) { const c = SCAT[near.category], op = storyOpen(near);
     return `<button class="grab" aria-label="Preview"><i></i></button><div class="sp noexp" data-act="sdrop" data-id="${esc(near.id)}" id="nearCard" data-near="${esc(near.id)}"><div class="top2 fade"><span class="sdi g-${c.g}" style="width:64px;height:64px;flex:none">${ph(30, c.i + '/fill')}</span><div style="min-width:0;flex:1"><div class="ptl"><span dir="auto">${esc(near.title)}</span><span class="pdist">${I.pin}${dSpan([near.lat, near.lng])}</span></div><div class="p" dir="auto" style="margin:3px 0 8px">${esc(near.teaser)}</div><div class="row tagrow">${chips([c.l, op ? 'Unlocked' : 'Opens when you arrive'])}</div></div></div></div>`; }
   const can = curPin().type==='place';
@@ -2069,11 +2087,11 @@ function renderMap(){
        <g stroke="#FFFFFF" stroke-width="3.5" fill="none" stroke-linecap="round"><path d="M0 120L150 110"/><path d="M20 300L150 330"/><path d="M230 440L402 520"/><path d="M-10 600L200 560"/></g>
        <text x="150" y="330" font-size="15" font-weight="600" fill="#9A8C7D" font-family="Outfit">Haifa</text>
      </svg>`}
-     <div class="search"><div class="in">${I.search}Search places, stories</div>
+     ${CLEAN ? `<div class="search"><button class="in" data-act="search" id="mapSearch">${I.search}<span>Search an address, a place or a story</span></button></div>` : `<div class="search"><div class="in">${I.search}Search places, stories</div>
        <button class="f" data-act="scan-open" id="scanOpen" aria-label="Scan a plaque">${I.qr}</button>
        <button class="f ${S.alerts?'on':''}" data-act="alerts" id="bell" aria-label="Nearby alerts">${S.alerts?I.bellOn:I.bell}</button>
        <button class="f mff ${mfCount()?'on':''}" data-act="map-filter" id="mapFilter" aria-label="Filter the map">${I.filter}<b class="mfn" ${mfCount()?'':'hidden'}>${mfCount()||''}</b></button></div>
-     <button class="cnt" data-act="to-badges" id="cnt" aria-label="Your passport">${bk(15)}<span id="cntn">${S.have.size}</span></button><button class="cnt ctok" data-act="tokens" id="mapTokens" aria-label="Your tokens">${tok(16)}<span>${S.tokens}</span></button>
+     <button class="cnt" data-act="to-badges" id="cnt" aria-label="Your passport">${bk(15)}<span id="cntn">${S.have.size}</span></button><button class="cnt ctok" data-act="tokens" id="mapTokens" aria-label="Your tokens">${tok(16)}<span>${S.tokens}</span></button>`}
      <div class="legend mfrow" role="group" aria-label="Show on the map">${mfChips()}</div>
      ${LEAF?mapOverlay():`<span class="you" id="you" style="left:150px;top:410px" title="You are here (sample)"></span>${DATA.pins.map(pinHtml).join('')}`}
    </div></div>${sheetHtml()}${navHtml('map')}`;
@@ -2539,6 +2557,9 @@ function dlgHtml(k){
   if(k.startsWith('g-')) return gDlg(k);
   if(k==='memory') return memDlg();
   if(k==='story') return storyDlg();
+  if(k==='clu') return cluDlg();
+  if(k==='srch') return srDlg();
+  if(k==='hit') return hitDlg();
   if(k==='story-new') return newStoryDlg();
   if(k==='alerts') return `<div class="dlgc" data-act="noop"><div class="dh">${I.bell} Nearby alerts</div><p class="p" style="margin:0;font-size:14px;color:var(--text)">Get a short alert when a badge or a story is within 200 m of you.</p>
     <ul class="dl"><li>At most 2 alerts a day</li><li>Never between 22:00 and 08:00</li><li>Only places you have not visited yet</li><li>Turn off any time in You → Settings</li></ul>
@@ -2591,6 +2612,7 @@ const hist = [];
 const TABS = HE ? [9,0,10] : [10,0,9], SW = 402, PAR = 121;
 const scrOf = i => i===1 ? 0 : i;
 function go(i, back, swiped){
+  if (CLEAN && ![0, 9].includes(i)) i = i === 13 ? 9 : 0;
   if(i===13){ S.passOpen=true; i=9; }
   const from = go.ok ? scrOf(S.cur) : -1;
   if(!back && i!==S.cur) hist.push(S.cur);
@@ -3238,6 +3260,7 @@ function nearbyAlert(){
 /* ---- story drops: pinned to a spot; the title shows from anywhere, the full story opens inside its circle ---- */
 GEO.stories.push(...[{"id": "tlv-1", "title": "שדרות רוטשילד", "category": "history", "lat": 32.0641, "lng": 34.7736, "radius": 130, "teaser": "השדרה הראשונה של תל אביב", "info": "שדרות רוטשילד הוקמו בשנת 1910 כאחת מארבע השדרות הראשונות של אחוזת בית, ובהן שוכנים בנייני באוהאוס רבים המהווים חלק מהעיר הלבנה."}, {"id": "tlv-2", "title": "כיכר דיזנגוף", "category": "story", "lat": 32.0778, "lng": 34.774, "radius": 120, "teaser": "מפגש של שישי אחר הצהריים", "story": "תמיד כשאני עוברת בכיכר בשישי בצהריים, אני נזכרת איך ישבנו על הדשא עם קפה קר והקשבנו לנגני הרחוב עד שהשמש ירדה."}, {"id": "tlv-3", "title": "חוף הדולפינריום", "category": "story", "lat": 32.0672, "lng": 34.7615, "radius": 150, "teaser": "רוח מערבית ושקיעה", "story": "זה המקום הקבוע שלנו לסוף יום ארוך — רק לשבת מול הגלים בלי טלפונים ולחכות לצבעים של השקיעה."}, {"id": "tlv-4", "title": "נמל יפו", "category": "history", "lat": 32.0525, "lng": 34.7486, "radius": 160, "teaser": "אלפי שנות ספנות ומסחר", "info": "נמל יפו הוא אחד הנמלים העתיקים בעולם הפעילים ברציפות. במשך אלפי שנים שימש שער כניסה ימי מרכזי לארץ ישראל."}, {"id": "tlv-5", "title": "נווה צדק", "category": "history", "lat": 32.0604, "lng": 34.7652, "radius": 120, "teaser": "השכונה העברית הראשונה", "info": "נווה צדק נוסדה ב-1887 כשכונה היהודית הראשונה מחוץ לחומות יפו, ומשמרת עד היום סמטאות צרות ואדריכלות אקלקטית."}, {"id": "tlv-6", "title": "שוק הכרמל", "category": "info", "lat": 32.0681, "lng": 34.7686, "radius": 130, "teaser": "צבעים, ריחות וטעמים", "info": "שוק הכרמל הוא השוק הגדול ביותר בתל אביב. ניתן למצוא בו דוכני פירות וירקות טריים, תבלינים, מאפים ואוכל רחוב מכל העולם."}, {"id": "tlv-7", "title": "כיכר הבימה", "category": "info", "lat": 32.0725, "lng": 34.7793, "radius": 120, "teaser": "תרבות וגינה שקועה בלב העיר", "info": "הכיכר מחברת בין התיאטרון הלאומי הבימה, היכל התרבות וביתן הלנה רובינשטיין, וכוללת גן שקוע מוצל וספסלי ישיבה."}, {"id": "tlv-8", "title": "גן מאיר", "category": "story", "lat": 32.0734, "lng": 34.7731, "radius": 110, "teaser": "דשא מוצל באמצע הרעש", "story": "בימי קיץ חמים, גן מאיר הוא המפלט הכי נעים בעיר — עצי פיקוס ענקיים, כלבים שמשחקים ושקט מפתיע."}, {"id": "tlv-9", "title": "פארק המסילה", "category": "info", "lat": 32.0588, "lng": 34.7694, "radius": 130, "teaser": "שביל ירוק על תוואי הרכבת", "info": "הפארק נבנה על תוואי מסילת הרכבת הישנה ליפו ומחבר בין שכונות דרום תל אביב לים באמצעות שבילי הליכה ואופניים."}, {"id": "tlv-10", "title": "מתחם התחנה", "category": "history", "lat": 32.0583, "lng": 34.7604, "radius": 130, "teaser": "תחנת הרכבת ההיסטורית", "info": "תחנת הרכבת יפו–ירושלים נפתחה ב-1892 ושוחזרה כמתחם תרבות ופנאי פתוח המשמר מבני אבן ועץ מקוריים."}, {"id": "tlv-11", "title": "כיכר ביאליק", "category": "info", "lat": 32.0727, "lng": 34.7706, "radius": 100, "teaser": "לב המורשת האדריכלית", "info": "סביב הכיכר שוכנים בית ביאליק, בית העיר, בית ראובן ומוזיאון הבאוהאוס — מרכז היסטורי ואמנותי שקט."}, {"id": "tlv-12", "title": "נמל תל אביב", "category": "story", "lat": 32.0972, "lng": 34.7733, "radius": 160, "teaser": "דק עץ ורוח צפונית", "story": "הליכת בוקר מוקדמת על הדק בנמל תל אביב לפני שכולם מתעוררים היא אחת ההרגשות הכי טובות בשבת."}, {"id": "tlv-13", "title": "שוק הפשפשים", "category": "info", "lat": 32.0528, "lng": 34.7563, "radius": 130, "teaser": "וינטג', עתיקות וקפה", "info": "שוק הפשפשים ביפו משלב חנויות עתיקות, גלריות צעירות, בגדי וינטג' ובתי קפה הפתוחים גם בשעות הערב."}, {"id": "tlv-14", "title": "כיכר רבין", "category": "history", "lat": 32.0808, "lng": 34.7805, "radius": 140, "teaser": "הכיכר המרכזית של העיר", "info": "הכיכר נחנכה בשנות ה-60 בשם כיכר מלכי ישראל ושימשה לאורך השנים מוקד לעצרות, אירועים וטקסים לאומיים."}, {"id": "tlv-15", "title": "בית העצמאות", "category": "history", "lat": 32.0628, "lng": 34.7705, "radius": 100, "teaser": "שדרות רוטשילד 16", "info": "במבנה זה, ששימש בעבר כביתו של מאיר דיזנגוף ומוזיאון תל אביב, הוכרזה הקמת מדינת ישראל ב-14 במאי 1948."}]);
 GEO.stories.push(...[{"id": "tiv-1", "title": "פסל אלכסנדר זייד", "category": "history", "lat": 32.70109, "lng": 35.12794, "radius": 45, "teaser": "שומר על סוס, מעל העמק", "info": "אלכסנדר זייד, מראשוני ארגון \"השומר\", נרצח ביולי 1938 לא רחוק מכאן. ב-1940 יזמו חבריו ואלמנתו ציפורה את האנדרטה, והפסל דוד פולוס בנה אותה ממלט ורשתות ברזל. לכבוד הסרת הלוט כתב אלכסנדר פן את השיר \"על גבעות שייח' אבריק\"."}, {"id": "tiv-2", "title": "גן לאומי בית שערים", "category": "history", "lat": 32.70377, "lng": 35.12924, "radius": 110, "teaser": "העיר שמתחת לאדמה", "info": "במאה ה-2 התיישב כאן רבי יהודה הנשיא, ואיתו עברה לכאן הסנהדרין. בגן נשמרו שרידי העיר ומערות הקבורה הגדולות שלה. ב-2015 הוכרז המקום אתר מורשת עולמית של אונסק\"ו."}, {"id": "tiv-3", "title": "מערת הארונות", "category": "history", "lat": 32.70343, "lng": 35.12889, "radius": 25, "teaser": "חושך, אבן וארונות מלפני כ-1,700 שנה", "info": "המערה המפורסמת ביותר בבית שערים, הקרויה על שם ארונות הקבורה מאבן שנמצאו בה. הכניסה דרך הגן הלאומי."}, {"id": "tiv-4", "title": "בית הכנסת העתיק", "category": "history", "lat": 32.70286, "lng": 35.13002, "radius": 40, "teaser": "שרידים מהמאה ה-3", "info": "שרידי בית כנסת מהמאה ה-3 שנחשפו בחפירות בבית שערים. באתר נמצאו גם פריטי אבן מעוטרים וכתובת עם שם היישוב."}, {"id": "tiv-5", "title": "חורשת האלונים", "category": "info", "lat": 32.70285, "lng": 35.1204, "radius": 60, "teaser": "צל, שקט ונוף", "info": "חורשת אלונים על גבעות טבעון. מקום טוב לעצור בו בדרך בין השבילים לאתרים."}, {"id": "tiv-6", "title": "בית זייד", "category": "history", "lat": 32.70205, "lng": 35.1308, "radius": 60, "teaser": "הבית של השומר", "info": "ב-1926 מונה אלכסנדר זייד לשומר אדמות קק\"ל, והקים את ביתו על גבעות שייח' אבריק. היום זה יישוב קטן, ובו גרים גם צאצאי המשפחה."}, {"id": "tiv-7", "title": "מרכז ההנצחה", "category": "info", "lat": 32.71225, "lng": 35.12671, "radius": 50, "teaser": "ספרייה וזיכרון ליד צומת הכניסה", "info": "מרכז ההנצחה והספרייה של קריית טבעון, ליד צומת הכניסה ליישוב. קריית טבעון קמה ב-1958 מאיחוד של טבעון וקריית עמל."}, {"id": "tiv-8", "title": "מכללת אורנים והגן הבוטני", "category": "info", "lat": 32.71168, "lng": 35.10796, "radius": 120, "teaser": "גן של 40 דונם בתוך מכללה", "info": "מכללה לחינוך ולהוראה בתוך חורשת אורנים, שנתנה לה את שמה. בשטח המכללה יש גן בוטני של 40 דונם."}]);
+if (CLEAN) { DATA.pins.forEach(p => { p.lat = 0; }); GEO.stories = GEO.stories.filter(s => s.category !== 'story'); }   // no sample pins and no invented personal stories
 const CLOUD = {url:'https://vruntjqaoxwbytxbuoiq.supabase.co',
   key:'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InZydW50anFhb3h3Ynl0eGJ1b2lxIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTc4MzcyNDcsImV4cCI6MjExMzQxMzI0N30.a0jj-tZuAoXCHGdvZPf1coyBKhKiszeu-gb1R9xQDGE',
   on:false, rows:[], timer:0};
@@ -3277,7 +3300,7 @@ async function cloudPull(){
       const part = await r.json(); rows.push(...part); if (part.length < PAGE) break; }
     CLOUD.on = true; const was = JSON.stringify(CLOUD.rows); CLOUD.rows = rows.map(rowToPt).filter(p => Math.abs(p.lat) <= 90 && Math.abs(p.lng) <= 180);
     LOC.inside = new Set([...LOC.inside].filter(k => !k.startsWith('st:') || storyPts().some(s => 'st:' + s.id === k)));
-    if (was !== JSON.stringify(CLOUD.rows)) { syncStories(); checkGeofences(); }
+    if (was !== JSON.stringify(CLOUD.rows)) { syncStories(); checkGeofences(); if (S.cur === 0 && !S.exp) { const l = $('#sheet .gmr'), x = l ? l.scrollLeft : 0, d = $('#deskList'), y = d ? d.scrollTop : 0; updateSheet(); const l2 = $('#sheet .gmr'), d2 = $('#deskList'); if (l2) l2.scrollLeft = x; if (d2) d2.scrollTop = y; } }
     cloudRetry();
   } catch(e) { console.warn('Shared stories are not available', e); }
 }
@@ -3393,7 +3416,7 @@ function makeMap(key, slot, o){
   m.createPane('base').style.zIndex = 250; m.createPane('labs').style.zIndex = 450;
   const M = MAPS[key] = {key, el, m, RB:L.canvas({padding:.4, pane:'base'}), R:L.canvas({padding:.4}), bld:o.bld, labels:o.labels, drag:o.drag, layers:{}, tok:0};
   m.setView(o.center || LOC.pos, o.zoom || 16);
-  m.on('zoomend', () => { const z = m.getZoom(); roadStyle(M, z); labStyle(M, z); });
+  m.on('zoomend', () => { const z = m.getZoom(); roadStyle(M, z); labStyle(M, z); if (key === 'main') syncMarks(); });
   ['over', 'route', 'pins'].forEach(k => M.layers[k] = L.layerGroup().addTo(m));
   if (o.you !== false) {
     M.you = L.marker(LOC.pos, {draggable:!!o.drag, autoPan:true, zIndexOffset:1000, keyboard:false, icon:L.divIcon({className:'youm', iconSize:[44,44], iconAnchor:[22,22], html:'<span class="yd"></span>'})});
@@ -3426,16 +3449,80 @@ function pinIcon(p){
   return L.divIcon({className:'lpin', iconSize:[0,0], iconAnchor:[0,0], html});
 }
 const pinZ = p => p.id === S.pin && !(WALK.mode || WALK.nav) ? 900 : p.type === 'trip' ? 300 : p.type === 'badge' ? 250 : 200;
-function syncPins(){
+/* Points whose markers would overlap at this zoom are drawn as one circle with their number.
+   Zooming in separates them; up close only points at practically the same spot stay together. */
+const CLU = {key:'', inn:new Set(), list:[]};
+function cluSync(M){
+  const groups = [], z = M.m.getZoom(), R = z >= 17.5 ? 26 : 54;
+  if (APP && !GUIDE) {
+    const items = [...DATA.pins.filter(p => p.lat && mfPinShow(p) && !(LOC.tapped && p.id === S.pin)).map(p => ({k:'pin:' + p.id, ll:pinLL(p)})), ...storyPts().filter(mfStoryShow).map(s => ({k:'st:' + s.id, ll:[s.lat, s.lng]}))];
+    for (const it of items) { if (WALK.ids.includes(it.k)) continue; const p = M.m.project(it.ll, z); let best = null, bd = R;
+      for (const g of groups) { const d = p.distanceTo(g.p); if (d < bd) { bd = d; best = g; } }
+      if (best) best.it.push(it); else groups.push({p, it:[it]}); }
+  }
+  const list = groups.filter(g => g.it.length > 1).map(g => ({keys:g.it.map(x => x.k), lls:g.it.map(x => x.ll)})), key = list.map(c => c.keys.join()).join('|');
+  if (key === CLU.key && M.layers.clu) return false;
+  CLU.key = key; CLU.list = list; CLU.inn = new Set(list.flatMap(c => c.keys));
+  if (!M.layers.clu) M.layers.clu = L.layerGroup().addTo(M.m); M.layers.clu.clearLayers();
+  list.forEach((c, n) => { const a = c.lls.reduce((t, l) => [t[0] + l[0]/c.lls.length, t[1] + l[1]/c.lls.length], [0, 0]), k = c.keys.length;
+    L.marker(a, {keyboard:false, zIndexOffset:500, icon:L.divIcon({className:'lpin', iconSize:[0,0], iconAnchor:[0,0],
+      html:`<button class="clu ${k > 99 ? 'xl' : k > 9 ? 'l' : ''}" data-act="clu" data-i="${n}" id="clu-${n}" aria-label="${k} points here">${k}</button>`})}).addTo(M.layers.clu); });
+  return true;
+}
+function syncMarks(){ const M = MAPS.main; if (M && cluSync(M)) { drawPins(); drawStories(); } }
+function syncPins(){ const M = MAPS.main; if (!M) return; if (cluSync(M)) drawStories(); drawPins(); }
+function syncStories(){ const M = MAPS.main; if (!M) return; if (cluSync(M)) drawPins(); drawStories(); }
+const SR = {q:'', net:null, busy:false, err:'', last:0, seq:0, hit:null};
+const srNorm = t => String(t || '').toLowerCase().replace(/[\u0591-\u05C7"'׳״’“”.,\-]/g, ' ').replace(/\s+/g, ' ').trim();
+const srTitle = t => { const d = window.HE_TEXT; return HE && d && d[t] ? d[t] : t; };
+function srLocal(){ const w = srNorm(SR.q).split(' ').filter(Boolean); if (!w.length) return []; const me = myPos() || GEO.pins.start;
+  return storyPts().map(s => { const t = srNorm(s.title + ' ' + srTitle(s.title)), x = t + ' ' + srNorm(s.teaser + ' ' + srTitle(s.teaser)) + (storyOpen(s) ? ' ' + srNorm((s.story || '') + ' ' + (s.info || '')) : '');
+    return w.every(k => x.includes(k)) ? {...mfStory(s), top:w.every(k => t.includes(k)) ? 0 : 1, min:Math.max(1, Math.round(walkM(me, [s.lat, s.lng])/PACE))} : null; }).filter(Boolean).sort((a, b) => a.top - b.top || a.min - b.min).slice(0, 12); }
+function srOut(){ const loc = srLocal(), q = SR.q.trim();
+  return `${!q ? '<p class="s">Type a street, a city, a site or the name of a story.</p>' : ''}
+    ${loc.length ? `<div class="srh">Points in PlaceStories</div>${mfRows(loc)}` : ''}
+    ${SR.busy ? '<p class="s">Searching…</p>' : SR.err ? `<p class="s">${SR.err}</p>` : SR.net ? `<div class="srh">Addresses and places</div>${SR.net.length ? SR.net.map((r, i) => `<button class="srr" data-act="sr-go" data-i="${i}" id="srr-${i}">${ph(20,'map-pin/fill')}<span class="rawt"><b dir="auto">${esc(r.name)}</b><small dir="auto">${esc(r.sub)}</small></span></button>`).join('') + '<p class="s srcr">© OpenStreetMap</p>' : '<p class="s">No address or place was found. Try another spelling, or add the city.</p>'}` : ''}`; }
+function srDlg(){ return `<div class="dlgc srd" data-act="noop"><div class="orbh"><div class="dh">Search</div><button class="ib2 orbx" data-act="dlg-close" id="srX" aria-label="Close">${I.close}</button></div>
+    <div class="srq"><input id="srQ" type="search" enterkeyhint="search" autocomplete="off" maxlength="120" aria-label="Search" placeholder="For example: Herzl 10, Haifa" value="${esc(SR.q)}"><button class="cta" data-act="sr-net" id="srGo">Search</button></div>
+    <div class="clul" id="srO" aria-live="polite">${srOut()}</div></div>`; }
+function srPaint(){ const o = $('#srO'); if (o) o.innerHTML = srOut(); }
+async function srNet(){ const q = SR.q.trim(); if (q.length < 2) { toast('Type at least two letters'); return; } const n = ++SR.seq; SR.busy = true; SR.err = ''; SR.net = null; srPaint();
+  const wait = SR.last + 1100 - Date.now(); if (wait > 0) await sleep(wait); if (n !== SR.seq) return; SR.last = Date.now();
+  const ctl = new AbortController(), tm = setTimeout(() => ctl.abort(), 9000);
+  try { const M = MAPS.main, b = M && M.m.getZoom() > 8 ? M.m.getBounds().pad(1) : null;
+    const r = await fetch('https://nominatim.openstreetmap.org/search?format=jsonv2&limit=8&accept-language=' + (HE ? 'he' : 'en') + (b ? '&viewbox=' + [b.getWest(), b.getNorth(), b.getEast(), b.getSouth()].map(x => x.toFixed(4)).join() : '') + '&q=' + encodeURIComponent(q), {signal:ctl.signal});
+    if (!r.ok) throw new Error(r.status); const j = await r.json(); if (n !== SR.seq) return;
+    SR.net = j.map(x => { const p = String(x.display_name || '').split(', '), k = /^\d+\S?$/.test(p[0]) && p[1] ? 2 : 1; return {name:k === 2 ? (HE ? p[1] + ' ' + p[0] : p[0] + ' ' + p[1]) : p[0], sub:p.slice(k).join(', '), ll:[+x.lat, +x.lon], bb:(x.boundingbox || []).map(Number)}; }).filter(x => isFinite(x.ll[0]) && isFinite(x.ll[1]));
+  } catch(e) { if (n === SR.seq) SR.err = 'The address search did not answer. Check the connection and try again.'; } finally { clearTimeout(tm); }
+  if (n === SR.seq) { SR.busy = false; srPaint(); } }
+function srMark(){ const M = MAPS.main; if (!M) return; if (!M.layers.hit) M.layers.hit = L.layerGroup().addTo(M.m); M.layers.hit.clearLayers(); const h = SR.hit; if (!h) return;
+  L.marker(h.ll, {keyboard:false, zIndexOffset:800, icon:L.divIcon({className:'lpin', iconSize:[0,0], iconAnchor:[0,0], html:`<button class="hitp" data-act="hit" id="hitPin">${ph(30,'map-pin/fill')}<span class="rawt" dir="auto">${esc(h.name)}</span></button>`})}).addTo(M.layers.hit); }
+function srShow(r){ SR.hit = r; closeDlg(); LOC.follow = false; if (S.cur !== 0) go(0); const M = MAPS.main; if (!M) return; srMark(); const b = r.bb, wide = b.length === 4 && b.every(isFinite) && hav([b[0], b[2]], [b[1], b[3]]) > 900;
+  if (wide) M.m.fitBounds([[b[0], b[2]], [b[1], b[3]]], {animate:!RMO, maxZoom:17}); else M.m.setView(r.ll, 17, {animate:!RMO}); }
+const hitDlg = () => { const h = SR.hit; return !h ? '' : `<div class="dlgc" data-act="noop"><div class="dh"><span class="rawt" dir="auto">${esc(h.name)}</span></div><p class="s rawt" dir="auto">${esc(h.sub)}</p>
+    <button class="cta" data-act="hit-add" id="hitAdd">${ph(18,'map-pin-plus/bold')} Add a story here</button><button class="btn2" data-act="hit-x" id="hitX">Remove the marker</button><button class="btn2" data-act="dlg-close" id="hitC">Close</button></div>`; };
+$('#device').addEventListener('input', e => { if (e.target.id !== 'srQ') return; SR.q = e.target.value; SR.net = null; SR.err = ''; SR.busy = false; SR.seq++; srPaint(); });
+$('#device').addEventListener('keydown', e => { if (e.target.id === 'srQ' && e.key === 'Enter') { e.preventDefault(); srNet(); } });
+const cluItems = c => { const st = new Map(storyPts().map(s => [s.id, s])), me = myPos() || GEO.pins.start;
+  return c.keys.map(k => { const id = k.slice(k.indexOf(':') + 1), o = k.startsWith('st:') ? st.get(id) && mfStory(st.get(id)) : mfItem(DATA.pins.find(p => p.id === id));
+    if (o) { o.key = k; o.min = Math.max(1, Math.round(walkM(me, o.ll)/PACE)); } return o; }).filter(Boolean).sort((a, b) => a.min - b.min); };
+const cluApart = c => c.lls.some(l => hav(l, c.lls[0]) > 8);
+function cluDlg(){ const c = CLU.open; if (!c) return ''; const it = cluItems(c);
+  return `<div class="dlgc clud" data-act="noop"><div class="orbh"><div class="dh"><span>${it.length} points here</span></div><button class="ib2 orbx" data-act="dlg-close" id="cluX" aria-label="Close">${I.close}</button></div>
+    ${WALK.mode ? '<div class="s nsw">Tap points to add them to your walk</div>' : ''}<div class="clul">${mfRows(it)}</div>
+    ${cluApart(c) ? `<button class="cta" data-act="clu-zoom" id="cluZoom">Show them on the map</button>` : ''}</div>`; }
+function cluZoom(){ const c = CLU.open, M = MAPS.main; closeDlg(); if (!c || !M) return; LOC.follow = false; const b = L.latLngBounds(c.lls);
+  M.m.setView(b.getCenter(), Math.min(19, Math.max(M.m.getZoom() + 1.5, Math.min(18.5, M.m.getBoundsZoom(b, false, L.point(DESK ? 200 : 90, DESK ? 200 : 300))))), {animate:!RMO}); }
+function drawPins(){
   const M = MAPS.main; if (!M) return; M.layers.pins.clearLayers(); M.pinMk = {};
-  for (const p of DATA.pins) { if (!p.lat || !gPinShow(p) || !mfPinShow(p)) continue;
+  for (const p of DATA.pins) { if (!p.lat || !gPinShow(p) || !mfPinShow(p) || CLU.inn.has('pin:' + p.id)) continue;
     if (p.type !== 'trip') L.circle(pinLL(p), {radius:pinR(p), renderer:M.R, interactive:false, weight:1, dashArray:'3 4',
       color:pinGot(p) ? '#6F9C6A' : p.type === 'badge' ? '#E0A030' : '#E0673C', fillColor:pinGot(p) ? '#6F9C6A' : '#E0673C', fillOpacity:pinGot(p) ? .06 : .04}).addTo(M.layers.pins);
     M.pinMk[p.id] = L.marker(pinLL(p), {icon:pinIcon(p), keyboard:false, zIndexOffset:pinZ(p)}).addTo(M.layers.pins); }
   syncTripLine();
 }
 function selPin(){
-  $$('.pin').forEach(b => b.setAttribute('aria-pressed', b.dataset.id === S.pin));
+  syncMarks(); $$('.pin').forEach(b => b.setAttribute('aria-pressed', b.dataset.id === S.pin));
   const M = MAPS.main; if (M && M.pinMk) DATA.pins.forEach(p => { const mk = M.pinMk[p.id]; if (mk) mk.setZIndexOffset(pinZ(p)); });
   syncTripLine();
 }
@@ -3446,9 +3533,9 @@ function syncTripLine(){
     if (legs.length) L.polyline(legs, {renderer:M.R, color:GUIDE && !gMineTrip(p.tripId) ? '#8C93A3' : '#2F80B8', weight:5, opacity:.85, lineCap:'round', lineJoin:'round', interactive:false}).addTo(M.layers.route);
     DATA.trips.find(x => x.id === p.tripId).stops.forEach((s, i) => L.marker(s.ll, {interactive:false, keyboard:false, icon:L.divIcon({className:'stopw', iconSize:[0,0], html:`<span class="stopm sm">${i+1}</span>`})}).addTo(M.layers.route)); });
 }
-function syncStories(){
+function drawStories(){
   const M = MAPS.main; if (!M) return; if (!M.layers.st) M.layers.st = L.layerGroup().addTo(M.m); M.layers.st.clearLayers();
-  for (const s of storyPts().filter(s => gStoryShow(s) && mfStoryShow(s))) { const c = SCAT[s.category], open = storyOpen(s), k = WALK.ids.indexOf('st:' + s.id), done = WALK.done.has('st:' + s.id);
+  for (const s of storyPts().filter(s => gStoryShow(s) && mfStoryShow(s) && !CLU.inn.has('st:' + s.id))) { const c = SCAT[s.category], open = storyOpen(s), k = WALK.ids.indexOf('st:' + s.id), done = WALK.done.has('st:' + s.id);
     L.circle([s.lat, s.lng], {radius:s.radius, renderer:M.R, interactive:false, weight:1, dashArray:'2 4', color:open ? '#6F9C6A' : '#9B7FE6', fillColor:open ? '#6F9C6A' : '#9B7FE6', fillOpacity:open ? .07 : .05}).addTo(M.layers.st);
     L.marker([s.lat, s.lng], {keyboard:false, zIndexOffset:150, icon:L.divIcon({className:'lpin', iconSize:[0,0], iconAnchor:[0,0],
       html:`<button class="sdrop g-${c.g} ${open?'open':''}" data-act="sdrop" data-id="${esc(s.id)}" id="sd-${esc(s.id)}" aria-label="${c.l}: ${esc(s.title)}${open?'':' (locked)'}">${ph(18, c.i + '/fill')}<i class="sk">${open ? ph(11,'check/bold') : ph(10,'lock-simple/fill')}</i>${k >= 0 ? `<b class="wnum ${done?'done':''}">${done?'✓':k+1}</b>` : ''}</button>`})}).addTo(M.layers.st); }
@@ -3463,13 +3550,14 @@ const MAIN_PAD = {get paddingTopLeft(){ return DESK ? [60, 130] : [24, 205]; }, 
 function defaultView(M){
   const me = myPos();
   if (LOC.mode === 'gps' && me) { M.m.setView(me, 16.5, {animate:false}); return; }
+  if (CLEAN) { M.m.setView(GEO.pins.start, 14.5, {animate:false}); return; }
   const pts = [GEO.pins.start, ...['german', 'wadi', 'tok1', 'trip1', 'trip2'].map(id => pinLL(DATA.pins.find(p => p.id === id)))];
   M.m.fitBounds(L.latLngBounds(pts), {...MAIN_PAD, animate:false});
 }
 function mountMain(){
   return mountMap('main', $('#mainSlot'), {bld:true, labels:true, drag:true, tap:true, zoom:15.5,
     after: M => {
-      drawTrails(); trailDraw(); syncPins(); syncStories(); gSyncMap(M); if (WALK.mode || WALK.nav) walkPath(); setYou(M, myPos()); locUI();
+      drawTrails(); trailDraw(); srMark(); syncPins(); syncStories(); gSyncMap(M); if (WALK.mode || WALK.nav) walkPath(); setYou(M, myPos()); locUI();
       const v = LOC.view; LOC.view = null;
       if (v && v.walk && WALK.path && WALK.path.length) M.m.fitBounds(L.latLngBounds([...(myPos() ? [myPos()] : []), ...WALK.path.flat()]), {...MAIN_PAD, animate:false});
       else if (v && v.ll) { M.m.setView(v.ll, v.z || 17, {animate:false}); if (v.dy) M.m.panBy([0, v.dy], {animate:false}); }
@@ -3636,7 +3724,7 @@ function toggleTiles(){ const M = MAPS.main; if (!M || !LOC.tiles) return;   // 
   else if (!topoOn) { setTopo(true); toast('Topographic map'); }
   else { setTopo(false); if (inDrawn(M)) { M.pref = false; autoBase(M); toast('PlaceStories map style'); } else toast('Street map'); }
   const b = $('#mtStyle'); if (b) b.setAttribute('aria-pressed', !!M.tilesOn); }
-if (LEAF && HOSTED) { cloudPull(); CLOUD.timer = setInterval(() => { if (!document.hidden) cloudPull(); }, 30000); document.addEventListener('visibilitychange', () => { if (!document.hidden) { cloudPull(); if (LOC.mode === 'gps' && !LOC.gps) setLocMode('gps'); } }); }
+if (LEAF && HOSTED) { cloudPull(); CLOUD.timer = setInterval(() => { if (!document.hidden) cloudPull(); }, 15000); document.addEventListener('visibilitychange', () => { if (!document.hidden) { cloudPull(); if (LOC.mode === 'gps' && !LOC.gps) setLocMode('gps'); } }); }
 
 /* ---- story drop and the form to leave one (the team's map idea, in the app's style) ---- */
 const NS = {cat:'story', img:null, file:null};
@@ -3645,7 +3733,7 @@ function storyDlg(){
   const c = SCAT[s.category], me = myPos(), d = me ? walkM(me, [s.lat, s.lng]) : null, open = storyOpen(s), here = LOC.inside.has('st:' + s.id), inW = WALK.ids.includes('st:' + s.id);
   const body = s.category === 'story' ? (s.story || s.text) : (s.info || s.text);
   return `<div class="dlgc sd" data-act="noop"><div class="sdh"><span class="sdi g-${c.g}">${ph(22, c.i + '/fill')}</span><div style="min-width:0"><div class="s">${c.l} · ${open ? (here ? 'you are here' : 'unlocked') : 'locked'}</div><div class="t">${esc(s.title)}</div></div></div>
-    <div class="sdmeta"><span>${d == null ? 'Location is off' : here ? 'You are here' : `${fmtD(d)} on foot`}</span><span>Opens within ${s.radius} m</span>${/^hf-/.test(s.id) ? '<span>Sample</span>' : ''}</div>
+    ${s.mine && s.pend ? '<div class="s nsw">Not on the shared map yet, so only you see it. It is sent again by itself while the app is open.</div>' : ''}<div class="sdmeta"><span>${d == null ? 'Location is off' : here ? 'You are here' : `${fmtD(d)} on foot`}</span><span>Opens within ${s.radius} m</span>${!CLEAN && /^hf-/.test(s.id) ? '<span>Sample</span>' : ''}</div>
     ${open ? `<div class="sdbody">${esc(body)}</div>${s.image ? `<img class="sdimg" src="${esc(s.image)}" alt="Photo left with this story">` : ''}${s.file ? `<a class="btn2" href="${esc(s.file)}" target="_blank" rel="noopener noreferrer" id="storyFile">Open the attached file</a>` : ''}`
       : `<div class="sdlock">${ph(18,'lock-simple/fill')}<div><b>${esc(s.teaser || 'Come closer to read this story.')}</b></div></div>
          ${LOC.mode === 'demo' && S.loc ? `<button class="demo-btn" data-act="story-jump" id="storyJump">Demo: jump there</button>` : ''}`}
@@ -3701,6 +3789,16 @@ function mapAct(a, el){
       if (WALK.mode && !WALK.nav) { if (p.type === 'trip') toast('Trips have their own route. Add places, badge spots and stories.'); else walkToggle('pin:' + p.id); return true; }
       if (DESK && S.exp) setExp(false); LOC.tapped = true; S.pin = p.id; if (DESK && scrOf(S.cur) !== 0) go(0); selPin(); updateSheet(); if (DESK && p.type === 'place') setExp(true); return true; }
     case 'credits': showDlg('credits'); return true;
+    case 'settings': if (!CLEAN) return false; closeDlg(); go(9); return true;
+    case 'me-add': go(0); setTimeout(() => mapAct('story-new', el), 350); return true;
+    case 'me-loc': S.loc = !S.loc; syncLoc(); if (S.loc && HOSTED) setLocMode('gps'); renderMe(); toast('Location ' + (S.loc ? 'on' : 'off')); return true;
+    case 'me-how': onbShow(0); return true;
+    case 'search': if (!CLEAN) return false; SR.q = ''; SR.net = null; showDlg('srch'); setTimeout(() => { const e = $('#srQ'); if (e) e.focus(); }, 60); return true;
+    case 'sr-net': srNet(); return true;
+    case 'sr-go': { const r = SR.net && SR.net[+el.dataset.i]; if (r) srShow(r); return true; }
+    case 'hit': showDlg('hit'); return true;
+    case 'hit-x': closeDlg(); SR.hit = null; srMark(); return true;
+    case 'hit-add': { const h = SR.hit; if (!h) return true; closeDlg(); if (!S.loc) { S.loc = true; syncLoc(); } setLocMode('demo'); ANIM.id++; LOC.pos = h.ll.slice(); moved(); closeDlg(); if (!STORE.draft) NS.img = null; showDlg('story-new'); return true; }
     case 'trails': TR.on = !TR.on; try { localStorage.setItem('ps-trails', TR.on ? '1' : '0'); } catch(e) {} drawTrails(); el.setAttribute('aria-pressed', TR.on); toast(TR.on ? 'Hiking trails on' : 'Hiking trails off'); return true;
     case 'lang': showDlg('lang'); return true;
     case 'lang-set': if ((el.dataset.v === 'he') === HE) return true; saveProgress(); try { localStorage.setItem('ps-lang', el.dataset.v); sessionStorage.setItem('ps-reopen', '1'); } catch(e) {} location.reload(); return true;
@@ -3710,7 +3808,7 @@ function mapAct(a, el){
     case 'map-center': fitMe(); return true;
     case 'map-zoom': if (MAPS.main) MAPS.main.m.setZoom(MAPS.main.m.getZoom() + (+el.dataset.v), {animate:!RMO}); return true;
     case 'map-style': toggleTiles(); return true;
-    case 'walk-mode': if (WALK.nav) return true; WALK.mode = !WALK.mode; if (S.exp) setExp(false);
+    case 'walk-mode': if (WALK.nav) { toast('A walk is on. End it first to plan a new one.'); return true; } WALK.mode = !WALK.mode; if (S.exp) setExp(false);
       if (WALK.mode) { walkPath(); if (!WALK.ids.length) toast('Tap places, badge spots and stories to add them'); } else { WALK.ids = []; WALK.done.clear(); WALK.path = null; drawWalk(); }
       syncPins(); syncStories(); updateSheet(); locUI(); return true;
     case 'walk-clear': WALK.ids = []; WALK.done.clear(); walkPath(); syncPins(); syncStories(); updateSheet(); locUI(); return true;
@@ -3721,6 +3819,8 @@ function mapAct(a, el){
       checkGeofences(); return true;
     case 'walk-end': trailClear(); WALK.nav = false; WALK.mode = false; WALK.ids = []; WALK.done.clear(); WALK.path = null; drawWalk(); syncPins(); syncStories(); updateSheet(); locUI(); return true;
     case 'walk-sim': { const next = WALK.ids.find(id => !WALK.done.has(id)), w = next && wpOf(next); if (w) { if (LOC.mode !== 'demo') setLocMode('demo'); animateTo(w.ll, 2600); } return true; }
+    case 'clu': CLU.open = CLU.list[+el.dataset.i]; if (CLU.open) showDlg('clu'); return true;
+    case 'clu-zoom': cluZoom(); return true;
     case 'sdrop': if (WALK.mode && !WALK.nav) { walkToggle('st:' + el.dataset.id); return true; } S.storyPt = el.dataset.id; showDlg('story'); return true;
     case 'story-new': if (!myPos()) { toast('Turn on location (or tap Demo) to pin a story here'); return true; } if (!STORE.draft) NS.img = null; showDlg('story-new'); return true;
     case 'story-cat': nsDraft(); NS.cat = el.dataset.v; if (STORE.draft) STORE.draft.cat = NS.cat; showDlg('story-new'); return true;
@@ -4497,7 +4597,21 @@ function gJump(i){
   renderSteps();
 }
 
+const myRow = s => `<button class="gmc frc" data-act="mf-open" data-k="story" data-id="${esc(s.id)}" data-pin="" id="my-${esc(s.id)}">${mfCardPic(mfStory(s))}<span class="gmi"><b class="onear">${esc(s.title)}</b><small><span class="frk">${SCAT[s.category].l}</span> · <span>${s.pend ? 'Waiting to be sent' : CLOUD.on && !CLOUD.rows.some(r => r.id === s.id) ? 'Removed from the shared map' : 'On the shared map'}</span></small></span></button>`;
+function renderMe(){
+  const mine = STORE.mine.slice().reverse();
+  $('#s9').innerHTML = `${status}<div class="body" style="top:44px"><div class="scroll mep"><div class="h1">Profile</div>
+    <section class="mes"><div class="h2">Points you added</div>${mine.length ? `<div class="gmr">${mine.map(myRow).join('')}</div>` : '<p class="p">You have not added points on this device yet.</p>'}
+      <button class="cta" data-act="me-add" id="meAdd">${ph(18,'map-pin-plus/bold')} Add a story</button><p class="s">To delete a point, open it here. This works only in the browser where you added it.</p></section>
+    <section class="mes"><div class="h2">Settings</div>
+      <button class="setrow setb" data-act="lang" id="meLang"><span>Language and text size<small>${HE ? 'Hebrew' : 'English'} · ${BIG ? 'Large' : 'Normal'}</small></span>${I.chev}</button>
+      <div class="setrow"><div>Location<small>Used to open stories when you arrive and to show what is near</small></div><button class="tgl" role="switch" aria-checked="${S.loc}" data-act="me-loc" id="meLoc" aria-label="Location"></button></div>
+      <button class="setrow setb" data-act="me-how" id="meHow"><span>How it works</span>${I.chev}</button>
+      <button class="setrow setb" data-act="credits" id="meCred"><span>Photo and map credits</span>${I.chev}</button></section>
+  </div></div>${navHtml('you')}`;
+}
 function renderYou(){
+  if (CLEAN) return renderMe();
   if (GUIDE && !GS.vYou) return renderGYou();
   renderYouV();
 }
@@ -4611,7 +4725,7 @@ if (!GUIDE) DATA.scenes.push({nm:'Surprise me', src:'User decision', nt:'A small
 
 /* ---------- map filters: chips on the map and a filter sheet ---------- */
 const MF = {cats:new Set(), boost:false, fresh:false, kids:false, dog:false, short:false, dist:0, list:true};
-const MFK = {place:'Places', trip:'Trips', badge:'Badges', story:'Stories'};
+const MFK = CLEAN ? {story:'Personal story', info:'About the place', history:'History'} : {place:'Places', trip:'Trips', badge:'Badges', story:'Stories'};
 const MFS = {place:'Place', trip:'Trip', badge:'Badge', story:'Story'};
 const mfOn = () => !(GUIDE && GS.mine) && !!(MF.cats.size || MF.boost || MF.fresh || MF.kids || MF.dog || MF.short || MF.dist);
 const mfCount = () => MF.cats.size + MF.boost + MF.fresh + MF.kids + MF.dog + MF.short + (MF.dist ? 1 : 0);
@@ -4625,7 +4739,7 @@ function mfItem(p){
 }
 const mfStory = s => ({k:'story', id:s.id, name:s.title, ll:[s.lat, s.lng], boosted:false, done:!!STORE.seen[s.id], cat:s.category});
 function mfMatch(o){
-  if (MF.cats.size && !MF.cats.has(o.k)) return false;
+  if (MF.cats.size && !MF.cats.has(CLEAN ? o.cat : o.k)) return false;
   if (MF.boost && !o.boosted) return false;
   if (MF.fresh && o.done) return false;
   if (o.k === 'trip' && ((MF.kids && !o.kids) || (MF.dog && !o.dog) || (MF.short && !o.short))) return false;
@@ -4640,10 +4754,10 @@ function mfResults(){
   all.forEach(o => o.min = Math.max(1, Math.round(walkM(me, o.ll)/PACE)));
   return all.sort((a, b) => a.min - b.min);
 }
-const mfChips = () => `${Object.entries(MFK).map(([k, l]) => `<button class="mfc" aria-pressed="${MF.cats.has(k)}" data-act="mf-cat" data-v="${k}" id="mfc-${k}">${k === 'place' ? '<i class="lgd"></i>' : k === 'trip' ? `<i class="lgd ${GUIDE ? 'oth' : 'trip'}"></i>` : k === 'badge' ? badgeSvg('port', 14) : `<i class="lgd sty"></i>`}${l}</button>`).join('')}<button class="mfc" aria-pressed="${MF.boost}" data-act="mf-boost" id="mfc-boost"><span class="lgspot"></span>Boosted</button>`;
+const mfChips = () => `${Object.entries(MFK).map(([k, l]) => `<button class="mfc" aria-pressed="${MF.cats.has(k)}" data-act="mf-cat" data-v="${k}" id="mfc-${k}">${CLEAN ? `<i class="lgd" style="background-image:linear-gradient(135deg,${GR[SCAT[k].g][0]},${GR[SCAT[k].g][1]})"></i>` : k === 'place' ? '<i class="lgd"></i>' : k === 'trip' ? `<i class="lgd ${GUIDE ? 'oth' : 'trip'}"></i>` : k === 'badge' ? badgeSvg('port', 14) : `<i class="lgd sty"></i>`}${l}</button>`).join('')}${CLEAN ? '' : `<button class="mfc" aria-pressed="${MF.boost}" data-act="mf-boost" id="mfc-boost"><span class="lgspot"></span>Boosted</button>`}`;
 const mfCardPic = o => o.k === 'badge' ? `<span class="ph frb" data-sc="none">${badgeSvg(o.badge, 40, o.done ? 'on' : 'off')}</span>`
   : o.k === 'story' ? `<span class="ph frs" data-sc="none" style="background-image:linear-gradient(135deg,${GR[(SCAT[o.cat] || SCAT.story).g][0]},${GR[(SCAT[o.cat] || SCAT.story).g][1]})">${ph(20, (SCAT[o.cat] || SCAT.story).i + '/fill')}</span>` : `<span class="ph" data-sc="${o.sc}"></span>`;
-const mfRows = it => `<div class="gmr frr">${it.map(o => `<button class="gmc frc k-${o.k}" data-act="mf-open" data-k="${o.k}" data-id="${esc(o.id)}" data-pin="${o.pin || ''}" id="mfr-${esc(o.id)}">${mfCardPic(o)}<span class="gmi"><b class="${o.k === 'story' ? 'onear' : ''}">${esc(o.name)}</b><small><span class="frk">${MFS[o.k]}</span> · ${o.min > 180 ? dSpan(o.ll) : `<span>${o.min} min</span>`}${o.boosted ? ` · ${I.bolt}` : ''}</small></span></button>`).join('') || '<div class="note">Nothing matches. Try fewer filters.</div>'}</div>`;
+const mfRows = it => `<div class="gmr frr">${it.map(o => `<button class="gmc frc k-${o.k} ${o.key && WALK.ids.includes(o.key) ? 'inw' : ''}" data-act="mf-open" data-k="${o.k}" data-id="${esc(o.id)}" data-pin="${o.pin || ''}" id="mfr-${esc(o.id)}">${mfCardPic(o)}<span class="gmi"><b class="${o.k === 'story' ? 'onear' : ''}">${esc(o.name)}</b><small><span class="frk">${CLEAN && o.cat ? SCAT[o.cat].l : MFS[o.k]}</span> · ${o.min > 180 ? dSpan(o.ll) : `<span>${o.min} min</span>`}${o.boosted ? ` · ${I.bolt}` : ''}</small></span></button>`).join('') || '<div class="note">Nothing matches. Try fewer filters.</div>'}</div>`;
 function mfPanel(){
   const it = mfResults();
   return `<div class="gmh frh"><b>${it.length} ${it.length === 1 ? 'result' : 'results'}</b><button class="lnk" data-act="mf-clear" id="mfClear">Clear filters</button></div>
@@ -4683,6 +4797,10 @@ function mfAct(a, el){
     case 'mf-show': closeDlg(); mfApply(true); return true;
     case 'mf-list': MF.list = true; updateSheet(); mfUI(); return true;
     case 'mf-open': { const k = el.dataset.k, id = el.dataset.id;
+      if (S.dlg === 'clu' && WALK.mode && !WALK.nav) { if (k === 'trip') toast('Trips have their own route. Add places, badge spots and stories.'); else { walkToggle(k === 'story' ? 'st:' + id : 'pin:' + el.dataset.pin); showDlg('clu'); } return true; }
+      if (S.dlg === 'clu' && k !== 'story') closeDlg();
+      if (CLEAN && S.cur !== 0 && k === 'story') { S.storyPt = id; const st = storyPts().find(x => x.id === id); if (!st) { toast('This point was removed from the shared map'); return true; } LOC.view = {ll:[st.lat, st.lng], z:17}; LOC.follow = false; go(0); setTimeout(() => showDlg('story'), 350); return true; }
+      if (CLEAN && k === 'story' && !DESK && MAPS.main && S.dlg !== 'clu') { const st = storyPts().find(x => x.id === id); if (st) { LOC.follow = false; MAPS.main.m.setView([st.lat, st.lng], Math.max(MAPS.main.m.getZoom(), 16), {animate:!RMO}); } }
       if (k !== 'story') LOC.tapped = true;
       if (k === 'place') { if (DESK) { const q = DATA.pins.find(x => x.id === el.dataset.pin); if (q) { LOC.view = {ll:pinLL(q), z:16.5}; LOC.follow = false; } } openPlace(id); return true; }
       if (k === 'trip') { S.tripId = id; S.sel = null; S.rowOpen = null; go(4); return true; }
@@ -4726,7 +4844,7 @@ function remDlg(){
     <button class="cta" data-act="rem-save" id="alertsOn">Done</button>
     <button class="demo-btn" data-act="rem-demo" id="remDemo">Demo: show the three reminders</button></div>`;
 }
-function remSync(){ S.alerts = !!REM.near; const b = $('#bell'); if (b) { b.classList.toggle('on', S.alerts || REM.guides || REM.trip); b.innerHTML = (S.alerts || REM.guides || REM.trip) ? I.bellOn : I.bell; } }
+function remSync(){ if (CLEAN) { Object.assign(REM, {near:false, guides:false, trip:false}); S.alerts = false; return; } S.alerts = !!REM.near; const b = $('#bell'); if (b) { b.classList.toggle('on', S.alerts || REM.guides || REM.trip); b.innerHTML = (S.alerts || REM.guides || REM.trip) ? I.bellOn : I.bell; } }
 function remDemo(){
   closeDlg(); const seq = [REMN.near(), REMN.guide('daniel'), REMN.trip()]; let i = 0;
   const next = () => { if (i >= seq.length) return; showNotifX(seq[i++]); clearTimeout(showNotif.h); showNotif.h = setTimeout(() => { hideNotif(); setTimeout(next, 500); }, 2600); };
@@ -4775,7 +4893,15 @@ const ONBG = [
   {t:'Reviews from everywhere', s:'PlaceStories, Google and Tripadvisor in one list, with one rating.',
    pic:() => `<div class="onbp onbg6"><div class="onbrv"><b>4.9</b>${stars(4.9, 18)}<div class="onbsrc">${srcp('app')}${srcp('google')}${srcp('ta')}</div></div></div>`}
 ];
-const onbSlides = () => GUIDE ? ONBG : ONBV;
+const ONBC = [
+  {t:'Stories on a real map', s:'Stories open by themselves when you reach them. Tap a pin to see what waits there.',
+   pic:() => `<div class="onbp">${mapPic}${['book-open-text', 'info', 'bank'].map((ic, i) => `<span class="onbst" style="left:${[250, 96, 200][i]}px;top:${[62, 92, 160][i]}px">${ph(18, ic + '/fill')}</span>`).join('')}<span class="onbyou" style="left:132px;top:176px"></span><span class="onbtap" style="left:104px;top:112px">${ph(30,'hand-pointing/fill')}</span></div>`},
+  {t:'Add your own point', s:'A title, a story and a photo. Everyone sees it on the shared map, and only you can delete it.',
+   pic:() => `<div class="onbp">${mapPic}<span class="onbstop add" style="left:170px;top:120px">${ph(18,'plus/bold')}</span><span class="onbtap" style="left:178px;top:136px">${ph(30,'hand-pointing/fill')}</span></div>`},
+  {t:'Search and plan a walk', s:'Find any address or place, then choose a few points and get a walking route between them.',
+   pic:() => `<div class="onbp">${mapPic}<svg class="onbrt" viewBox="0 0 340 260" aria-hidden="true"><path d="M70 190L150 120 240 150" fill="none" stroke="#8B5CF6" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="1 12"/></svg>${[[70, 190, 1], [150, 120, 2], [240, 150, 3]].map(([x, y, n]) => `<span class="onbstop blue" style="left:${x}px;top:${y}px">${n}</span>`).join('')}</div>`}
+];
+const onbSlides = () => GUIDE ? ONBG : CLEAN ? ONBC : ONBV;
 function onbHtml(){
   const sl = onbSlides(), last = ONB.i === sl.length - 1;
   return `<div class="onbtop"><span class="onbbr">${ph(16,'map-trifold/fill')} PlaceStories${GUIDE ? ' for guides' : ''}</span><button class="onbskip" data-act="onb-done" id="onbSkip">Skip</button></div>
@@ -4826,7 +4952,7 @@ else DATA.scenes.push({nm:'First open: how it works', src:'User decision', nt:'F
 function deskNav(){ const c = scrOf(S.cur), t = c === 0 ? 'map' : c === 9 ? 'you' : c === 10 ? 'disc' : null; if (t) $$('#drail [data-tab]').forEach(b => { if (b.dataset.tab === t) b.setAttribute('aria-current', 'page'); else b.removeAttribute('aria-current'); }); }
 function deskSet(on){
   DESK = on; document.documentElement.classList.toggle('desk', on);
-  if (on && !$('#drail')) $('#device').insertAdjacentHTML('beforeend', `<nav class="drail" id="drail" aria-label="Main"><span class="drb">${ph(28,'map-trifold/fill')}</span>${[['map','Map'],['disc','Discover'],['you','You']].map(([k, l]) => `<button data-act="nav" data-tab="${k}" id="dr-${k}">${I.tabs[k]}<span>${l}</span></button>`).join('')}<button class="drs" data-act="settings" id="dr-set">${I.gear}<span>Settings</span></button></nav>`);
+  if (on && !$('#drail')) $('#device').insertAdjacentHTML('beforeend', `<nav class="drail" id="drail" aria-label="Main"><span class="drb">${ph(28,'map-trifold/fill')}</span>${(CLEAN ? [['map','Map'],['you','You']] : [['map','Map'],['disc','Discover'],['you','You']]).map(([k, l]) => `<button data-act="nav" data-tab="${k}" id="dr-${k}">${I.tabs[k]}<span>${l}</span></button>`).join('')}<button class="drs" data-act="settings" id="dr-set">${I.gear}<span>Settings</span></button></nav>`);
 }
 function fitDevice(){
   if(APP){ const w = wide(); if (w === DESK) { fitApp(); return; }
