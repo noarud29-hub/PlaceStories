@@ -1574,9 +1574,9 @@ html.app .device{border:0!important;border-radius:0!important;box-shadow:none!im
 <script src="vendor/leaflet.js"></script>
 <script>
 
-/* First stage: stories and progress live only while the app is open. Closing it, or 30 minutes without use, starts fresh.
-   Nothing is written to the shared database. To share stories again, set SAVE_CLOUD to true. */
-const SAVE_CLOUD = false, KEEP_MS = 30*60e3;
+/* Points people add are kept in the shared Supabase database, not in these files, so a new upload to GitHub never touches them.
+   Personal progress lives only while the app is open: closing it, or 30 minutes without use, starts fresh. */
+const SAVE_CLOUD = true, KEEP_MS = 30*60e3;
 const TMP = (() => { const P = 'tr:', K = P + 'last', get = k => { try { return sessionStorage.getItem(k); } catch(e) { return null; } };
   const clear = () => { try { Object.keys(sessionStorage).filter(k => k.startsWith(P)).forEach(k => sessionStorage.removeItem(k)); } catch(e) {} };
   const stale = () => { const t = +get(K); return !!t && Date.now() - t > KEEP_MS; }, touch = () => { try { sessionStorage.setItem(K, Date.now()); } catch(e) {} };
@@ -1945,7 +1945,7 @@ function renderDisc(){
    <div class="dhead">
      <div style="min-width:0"><div class="loc">${I.pin} Pilot trips</div><h1 class="dtitle">Explore Haifa</h1></div>
      <div class="dchips"><button class="wallet" data-act="tokens" id="discTokens" aria-label="Your tokens">${tok(18)}<b>${S.tokens}</b></button><button class="wallet pp" data-act="to-badges" id="discBadges" aria-label="Your passport">${bk(15)}<b>${S.have.size}</b></button></div></div>
-   <div class="sampnote">The trips, guides, reviews and scores here are samples. Stories you add stay on this device until you close the app.</div><button class="sbar" data-act="search" id="discSearch">${I.search}<span>Search places, stories, trips</span><i>${I.filter}</i></button>
+   <div class="sampnote">The trips, guides, reviews and scores here are samples. Story pins on the map are shared by real visitors.</div><button class="sbar" data-act="search" id="discSearch">${I.search}<span>Search places, stories, trips</span><i>${I.filter}</i></button>
    <div class="sech"><div><h3>Local voices</h3></div></div>
    <div class="hs voices">${Object.entries(DATA.guides).sort((a,b)=>b[1].verified-a[1].verified).map(([id,gd])=>`<button class="voicep" data-act="open-guide" data-id="${id}" id="voice-${id}"><div class="ph circ" style="width:64px;height:64px"></div><b>${gd.name}</b><span>${gd.verified?VCK:''}${gd.role}</span></button>`).join('')}<button class="voicep" data-act="story" data-id="eric" id="voice-eric"><div class="ph circ" style="width:64px;height:64px"></div><b>Eric</b><span>a story</span></button></div>
    ${pr?`<div class="cont fade"><div class="ph" data-sc="park" style="width:52px;height:52px;flex:none"></div><div style="flex:1;min-width:0"><div class="s">Continue · stop ${pr.stop+1} of ${pt.stops.length}</div><div class="t">${pt.title}</div><div class="pbar" style="margin-top:7px"><i style="width:${Math.round(pr.stop/pt.stops.length*100)}%"></i></div></div><button class="btn2 sm" style="width:auto;padding:0 14px" data-act="resume" data-id="${pr.id}" id="discResume">Resume</button></div>`:''}
@@ -3096,26 +3096,36 @@ const LOC = {mode:'demo', pos:GEO.pins.start.slice(), gps:null, acc:0, watch:nul
 const myPos = () => !S.loc ? null : LOC.mode === 'gps' ? LOC.gps : LOC.pos;
 const inPilot = p => { const b = GEO.bbox; return !!p && p[0] > b[0]-.008 && p[0] < b[2]+.008 && p[1] > b[1]-.008 && p[1] < b[3]+.008; };
 function stopGps(){ if (LOC.watch != null) { try { navigator.geolocation.clearWatch(LOC.watch); } catch(e) {} LOC.watch = null; } clearTimeout(LOC.to); LOC.wait = false; }
-function locFail(msg){ stopGps(); LOC.mode = 'demo'; LOC.msg = msg; toast(msg); moved(); }
+function locFail(msg, short){ stopGps(); LOC.mode = 'demo'; LOC.msg = short || 'No location found'; LOC.blocked = short === 'Location is blocked'; toast(msg); moved(); }
+/* the browser's answer to "may this site use your location?" */
+const locPerm = async () => { try { return (await navigator.permissions.query({name:'geolocation'})).state; } catch(e) { return ''; } };
+(async () => { try { const p = await navigator.permissions.query({name:'geolocation'}); p.onchange = () => { if (p.state === 'granted' && LOC.blocked && S.loc) { LOC.blocked = false; setLocMode('gps'); } }; } catch(e) {} })();
+const NO_FIX = 'Your device did not give a location. Check that location is on in the device settings, or use Demo.';
+function locWatch(high){
+  if (LOC.watch != null) navigator.geolocation.clearWatch(LOC.watch);
+  const run = LOC.run = (LOC.run || 0) + 1, live = () => run === LOC.run && LOC.mode === 'gps';
+  const weak = () => { if (!live() || LOC.gps) return; if (high) locWatch(false); else locFail(inFrame ? PREVIEW_MSG : NO_FIX); };
+  LOC.watch = navigator.geolocation.watchPosition(p => {
+    if (!live()) return; clearTimeout(LOC.to); LOC.wait = false; LOC.gps = [p.coords.latitude, p.coords.longitude]; LOC.acc = Math.round(p.coords.accuracy || 0); moved(true);
+  }, e => { if (!live()) return; if (e.code === 1) locFail(inFrame ? PREVIEW_MSG : 'Location is blocked for this site. Allow it in the browser settings, or use Demo.', 'Location is blocked'); else weak(); },
+  {enableHighAccuracy:high, maximumAge:high ? 2000 : 60000, timeout:high ? 12000 : 20000});
+  /* safety net for browsers that never answer; it does not count while the permission question is still open */
+  const arm = () => { clearTimeout(LOC.to); LOC.to = setTimeout(async () => { if (!live() || LOC.gps) return; if (!inFrame && await locPerm() === 'prompt') { if (live()) arm(); return; } weak(); }, inFrame ? 3000 : high ? 14000 : 22000); };
+  arm();
+}
 function setLocMode(m){
   if (m === 'gps') {
     if (!S.loc) { S.loc = true; syncLoc(); }
     if (!navigator.geolocation) return locFail('This browser has no location service. Use Demo.');
     if (!window.isSecureContext) return locFail('GPS needs a secure (https) page. Use Demo.');
     stopGps(); LOC.mode = 'gps'; LOC.wait = true; LOC.msg = ''; LOC.follow = true; LOC.gps = null; locUI();
-    try {
-      LOC.watch = navigator.geolocation.watchPosition(p => {
-        if (LOC.mode !== 'gps') return; LOC.wait = false; LOC.gps = [p.coords.latitude, p.coords.longitude]; LOC.acc = Math.round(p.coords.accuracy || 0); moved(true);
-      }, e => { if (LOC.mode === 'gps' && (e.code === 1 || !LOC.gps)) locFail(inFrame ? PREVIEW_MSG : e.code === 1 ? 'Location is blocked for this site. Allow it in the browser settings, or use Demo.' : 'No GPS signal yet. Try again outside, or use Demo.'); },
-      {enableHighAccuracy:true, maximumAge:2000, timeout:20000});
-    } catch(e) { return locFail(PREVIEW_MSG); }
-    LOC.to = setTimeout(() => { if (LOC.mode === 'gps' && !LOC.gps) locFail(inFrame ? PREVIEW_MSG : 'No GPS signal yet. Try again outside, or use Demo.'); }, inFrame ? 6000 : 15000);
-  } else { stopGps(); LOC.mode = 'demo'; LOC.msg = ''; moved(); }
+    try { locWatch(true); } catch(e) { return locFail(PREVIEW_MSG); }
+  } else { stopGps(); LOC.mode = 'demo'; LOC.msg = ''; LOC.blocked = false; moved(); }
 }
 function locText(){
   if (!S.loc) return 'Location is off';
   if (LOC.mode === 'gps') { if (LOC.wait || !LOC.gps) return 'Finding you…'; return `GPS · accurate to ${LOC.acc} m`; }
-  return 'Drag the blue dot';
+  return LOC.msg || 'Drag the blue dot';
 }
 const locBarInner = () => `<div class="locseg" role="group" aria-label="Where your position comes from">
     <button data-act="loc-mode" data-v="demo" id="locDemo" aria-pressed="${S.loc && LOC.mode==='demo'}">Demo</button><button data-act="loc-mode" data-v="gps" id="locGps" aria-pressed="${S.loc && LOC.mode==='gps'}">GPS</button></div>
@@ -3231,16 +3241,20 @@ GEO.stories.push(...[{"id": "tiv-1", "title": "פסל אלכסנדר זייד", 
 const CLOUD = {url:'https://vruntjqaoxwbytxbuoiq.supabase.co',
   key:'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InZydW50anFhb3h3Ynl0eGJ1b2lxIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTc4MzcyNDcsImV4cCI6MjExMzQxMzI0N30.a0jj-tZuAoXCHGdvZPf1coyBKhKiszeu-gb1R9xQDGE',
   on:false, rows:[], timer:0};
-const STORE = (() => { let o = {}; try { o = JSON.parse(TMP.getItem('ps-map-v1') || '{}'); } catch(e) {} return {mine:o.mine || [], seen:o.seen || {}, draft:o.draft || null}; })();
-function saveStore(){ try { TMP.setItem('ps-map-v1', JSON.stringify(STORE)); } catch(e) {} }
+/* what you opened is temporary; your own points, their delete keys and your draft stay on this device */
+const STORE = (() => { const rd = (s, k) => { try { return JSON.parse(s.getItem(k) || '{}') || {}; } catch(e) { return {}; } };
+  let o = {}; try { o = rd(localStorage, 'ps-mine-v2'); } catch(e) {} return {mine:o.mine || [], draft:o.draft || null, seen:rd(TMP, 'ps-map-v1').seen || {}}; })();
+function saveStore(){ try { TMP.setItem('ps-map-v1', JSON.stringify({seen:STORE.seen})); } catch(e) {}
+  try { localStorage.setItem('ps-mine-v2', JSON.stringify({mine:STORE.mine, draft:STORE.draft})); return true; } catch(e) { return false; } }
+const rid = n => [...crypto.getRandomValues(new Uint8Array(n))].map(b => b.toString(16).padStart(2, '0')).join('');
 const SCAT = {story:{l:'Personal story', i:'book-open-text', g:'berry'}, info:{l:'About the place', i:'info', g:'aqua'}, history:{l:'History', i:'bank', g:'lemon'}};
 function storyPts(){
   const all = new Map(); GEO.stories.forEach(s => all.set(s.id, {...s, sys:true}));
-  CLOUD.rows.forEach(s => all.set(s.id, s)); STORE.mine.forEach(s => all.set(s.id, {...s, mine:true}));
+  CLOUD.rows.forEach(s => all.set(s.id, s)); STORE.mine.forEach(s => { if (s.pend || !CLOUD.on || all.has(s.id)) all.set(s.id, {...s, mine:true}); });
   return [...all.values()].filter(s => isFinite(s.lat) && isFinite(s.lng));
 }
 const DSEEN = new Set(), ARR = new Set();
-const storyOpen = s => LOC.inside.has('st:' + s.id) || !!STORE.seen[s.id] || DSEEN.has(s.id);
+const storyOpen = s => LOC.inside.has('st:' + s.id) || !!STORE.seen[s.id] || DSEEN.has(s.id) || !!s.mine;
 function openArrived(){
   for (const id of [...ARR]) if (!LOC.inside.has('st:' + id)) ARR.delete(id);
   if (!ARR.size || S.dlg || S.playing || ONB.open || $('#tokov').classList.contains('show') || ![0, 9, 10].includes(scrOf(S.cur))) return;
@@ -3258,8 +3272,10 @@ async function cloudFetch(path, opt = {}, ms = 8000){
   finally { clearTimeout(tm); }
 }
 async function cloudPull(){
-  try { const r = await cloudFetch('/rest/v1/place_points?select=*'); if (!r.ok) throw new Error(r.status);
-    const rows = await r.json(); CLOUD.on = true; const was = JSON.stringify(CLOUD.rows); CLOUD.rows = rows.map(rowToPt).filter(p => Math.abs(p.lat) <= 90 && Math.abs(p.lng) <= 180);
+  try { const rows = [], PAGE = 1000;   // the database answers with up to 1,000 rows at a time
+    for (let from = 0; from < 20*PAGE; from += PAGE) { const r = await cloudFetch(`/rest/v1/place_points?select=*&order=created_at.asc,id.asc&limit=${PAGE}&offset=${from}`); if (!r.ok) throw new Error(r.status);
+      const part = await r.json(); rows.push(...part); if (part.length < PAGE) break; }
+    CLOUD.on = true; const was = JSON.stringify(CLOUD.rows); CLOUD.rows = rows.map(rowToPt).filter(p => Math.abs(p.lat) <= 90 && Math.abs(p.lng) <= 180);
     LOC.inside = new Set([...LOC.inside].filter(k => !k.startsWith('st:') || storyPts().some(s => 'st:' + s.id === k)));
     if (was !== JSON.stringify(CLOUD.rows)) { syncStories(); checkGeofences(); }
     cloudRetry();
@@ -3270,12 +3286,12 @@ async function cloudSave(pt, file){
   let url = pt.photoUrl || null;
   if (file && !url) { try { const path = `images/${Date.now()}-${Math.random().toString(36).slice(2,8)}.jpg`;
     const up = await cloudFetch('/storage/v1/object/place-media/' + path, {method:'POST', headers:{'Content-Type':'image/jpeg', 'x-upsert':'false'}, body:file}, 20000);
-    if (up.ok) url = pt.photoUrl = CLOUD.url + '/storage/v1/object/public/place-media/' + path; } catch(e) {}
+    if (up.ok) { url = pt.photoUrl = CLOUD.url + '/storage/v1/object/public/place-media/' + path; saveStore(); } } catch(e) {}
     if (!url && (pt.tries = (pt.tries || 0) + 1) < 3) return {ok:false, photo:false}; }   // after three tries the words go without the photo
-  const row = {id:pt.id, title:pt.title, category:pt.category, lat:pt.lat, lng:pt.lng, radius:pt.radius, teaser:pt.teaser,
-    info:pt.category === 'story' ? null : pt.text, story:pt.category === 'story' ? pt.text : null, image_url:url, embed_url:null, is_system:false};
-  const r = await cloudFetch('/rest/v1/place_points', {method:'POST', headers:{'Content-Type':'application/json', Prefer:'return=minimal'}, body:JSON.stringify(row)});
-  return {ok:r.ok || r.status === 409, photo:true};   // 409: an earlier try already arrived
+  const p = {id:pt.id, title:pt.title, category:pt.category, lat:pt.lat, lng:pt.lng, radius:pt.radius, teaser:pt.teaser, text:pt.text, image_url:url};
+  const r = await cloudFetch('/rest/v1/rpc/add_point', {method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify({p, secret:pt.key})});
+  if (r.ok) { if (url) pt.image = url; if (!CLOUD.rows.some(x => x.id === pt.id)) CLOUD.rows.push({...pt, cloud:true}); }
+  return {ok:r.ok, photo:true};
 }
 /* stories that did not reach the shared map stay on the phone and are sent again */
 let sending = false;
@@ -3647,7 +3663,7 @@ function newStoryDlg(){
     <label class="fl">${cat === 'story' ? 'Your story' : cat === 'history' ? 'The history' : 'About the place'}<textarea id="nsText" rows="3" maxlength="600" placeholder="${cat === 'story' ? 'A memory or a moment from this spot' : 'Facts or details about this spot'}">${esc(d.text || '')}</textarea></label>
     <label class="fl">Opens within <b id="nsRadV">${d.r || 40} m</b><input id="nsRad" type="range" min="20" max="200" step="5" value="${d.r || 40}"></label>
     <label class="fl file">${ph(18,'camera/bold')}<span>${NS.img ? 'Change the photo' : 'Add a photo (optional)'}</span><input id="nsImg" type="file" accept="image/*"></label>${NS.img ? `<img class="sdimg" src="${NS.img}" alt="Photo preview">` : ''}
-    ${SAVE_CLOUD ? '' : '<div class="s nsw">Kept only on this device, until you close the app or after 30 minutes without use.</div>'}<button class="cta" data-act="story-save" id="nsSave">Pin the story ${I.arrow}</button><button class="btn2" data-act="dlg-close" id="nsCancel">Cancel</button></div>`;
+    ${LOC.mode === 'gps' && me && LOC.acc > 60 ? `<div class="s nsw"><span>Your location is approximate right now. To choose the exact spot, close this, tap Demo and drag the blue dot.</span></div>` : ''}${SAVE_CLOUD ? '<div class="s nsw">Everyone will see this on the shared map. Leave out private details.</div>' : '<div class="s nsw">Kept only on this device, until you close the app or after 30 minutes without use.</div>'}<button class="cta" data-act="story-save" id="nsSave">Pin the story ${I.arrow}</button><button class="btn2" data-act="dlg-close" id="nsCancel">Cancel</button></div>`;
 }
 function nsDraft(){ const v = id => { const e = $('#' + id); return e ? e.value : ''; }; if (!$('#nsTitle')) return;
   STORE.draft = {cat:NS.cat, title:v('nsTitle'), teaser:v('nsTeaser'), text:v('nsText'), r:+v('nsRad') || 40}; saveStore(); const rv = $('#nsRadV'); if (rv) rv.textContent = STORE.draft.r + ' m'; }
@@ -3659,9 +3675,9 @@ async function saveStory(){
   if (!me) { toast('Turn on location (or tap Demo) to pin a story'); return; }
   if (!(d.title || '').trim() || !(d.text || '').trim()) { toast('Add a title and the story'); return; }
   const cat = NS.cat, text = d.text.trim();
-  const pt = {id:'pt-' + Date.now(), title:d.title.trim(), category:cat, lat:+me[0].toFixed(6), lng:+me[1].toFixed(6), radius:d.r || 40, teaser:(d.teaser || '').trim(), text, pend:SAVE_CLOUD,
+  const pt = {id:'pt-' + Date.now().toString(36) + '-' + rid(6), key:rid(24), title:d.title.trim(), category:cat, lat:+me[0].toFixed(6), lng:+me[1].toFixed(6), radius:d.r || 40, teaser:(d.teaser || '').trim(), text, pend:SAVE_CLOUD,
     story:cat === 'story' ? text : '', info:cat === 'story' ? '' : text, image:NS.img};
-  STORE.mine.push(pt); STORE.seen[pt.id] = 1; STORE.draft = null; saveStore(); const file = NS.file; NS.img = null; NS.file = null;
+  STORE.mine.push(pt); STORE.seen[pt.id] = 1; STORE.draft = null; if (!saveStore()) toast('This device is out of space. Keep the app open until the story is on the shared map.'); const file = NS.file; NS.img = null; NS.file = null;
   closeDlg(); LOC.inside = insideNow(); syncStories();
   if (!SAVE_CLOUD) { toast('Story pinned. It stays until you close the app.'); return; }
   const r = HOSTED ? await cloudSend(pt, file) : null;
@@ -3670,8 +3686,7 @@ async function saveStory(){
 async function deleteStory(id){
   const mine = STORE.mine.find(s => s.id === id); if (!mine) return;
   if (SAVE_CLOUD && !mine.pend && HOSTED) { let gone = false;   // delete from the shared map first, so it cannot come back
-    try { const r = await cloudFetch('/rest/v1/place_points?id=eq.' + encodeURIComponent(id), {method:'DELETE', headers:{Prefer:'return=representation'}});
-      gone = r.ok && ((await r.json()).length > 0 || (CLOUD.on && !CLOUD.rows.some(s => s.id === id))); } catch(e) {}
+    try { const r = await cloudFetch('/rest/v1/rpc/delete_point', {method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify({point:id, secret:mine.key})}); gone = r.ok && (await r.json()) === true; } catch(e) {}
     if (!gone) { toast('The shared map did not delete this story. Try again later.'); return; } }
   STORE.mine = STORE.mine.filter(s => s.id !== id); CLOUD.rows = CLOUD.rows.filter(s => s.id !== id); delete STORE.seen[id]; saveStore(); WALK.ids = WALK.ids.filter(x => x !== 'st:' + id);
   closeDlg(); syncStories(); toast('Story deleted');

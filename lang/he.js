@@ -3,6 +3,12 @@ window.HE_TEXT = {
 "Story pinned. It stays until you close the app.": "הסיפור ננעץ. הוא יישאר עד שתסגרו את האפליקציה.",
 "Kept only on this device, until you close the app or after 30 minutes without use.": "נשמר רק במכשיר הזה, עד לסגירת האפליקציה או אחרי 30 דקות בלי שימוש.",
 "The trips, guides, reviews and scores here are samples. Stories you add stay on this device until you close the app.": "הטיולים, המדריכים, הביקורות והניקוד כאן הם דוגמאות. סיפורים שתוסיפו יישארו במכשיר הזה עד לסגירת האפליקציה.",
+"No location found": "לא נמצא מיקום",
+"Location is blocked": "המיקום חסום בדפדפן",
+"Your device did not give a location. Check that location is on in the device settings, or use Demo.": "המכשיר לא מסר מיקום. בדקו שהמיקום פועל בהגדרות המכשיר, או השתמשו בהדגמה.",
+"Your location is approximate right now. To choose the exact spot, close this, tap Demo and drag the blue dot.": "המיקום כרגע משוער. כדי לבחור נקודה מדויקת: סגרו את החלון, לחצו על הדגמה וגררו את הנקודה הכחולה.",
+"Everyone will see this on the shared map. Leave out private details.": "כולם יראו את זה במפה המשותפת. אל תכתבו פרטים פרטיים.",
+"This device is out of space. Keep the app open until the story is on the shared map.": "נגמר המקום במכשיר. השאירו את האפליקציה פתוחה עד שהסיפור יעלה למפה המשותפת.",
 
 "Hiking trails": "שבילי טיול",
 "Topographic map": "מפה טופוגרפית",
