@@ -1,5 +1,14 @@
 /* Hebrew texts of PlaceStories. Left: the English text as the app shows it. Right: the Hebrew one. */
 window.HE_TEXT = {
+"Story pinned. It stays until you close the app.": "הסיפור ננעץ. הוא יישאר עד שתסגרו את האפליקציה.",
+"Kept only on this device, until you close the app or after 30 minutes without use.": "נשמר רק במכשיר הזה, עד לסגירת האפליקציה או אחרי 30 דקות בלי שימוש.",
+"The trips, guides, reviews and scores here are samples. Stories you add stay on this device until you close the app.": "הטיולים, המדריכים, הביקורות והניקוד כאן הם דוגמאות. סיפורים שתוסיפו יישארו במכשיר הזה עד לסגירת האפליקציה.",
+
+"Hiking trails": "שבילי טיול",
+"Topographic map": "מפה טופוגרפית",
+"Change the map": "החלפת מפה",
+"Hiking trails on": "שבילי הטיול מוצגים",
+"Hiking trails off": "שבילי הטיול מוסתרים",
 "Discover": "גילוי",
 "Map": "מפה",
 "You": "פרופיל",
